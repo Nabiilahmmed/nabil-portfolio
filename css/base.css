@@ -1,0 +1,148 @@
+/* ==========================================================================
+   Base: tokens, reset, typography, layout utilities
+   ========================================================================== */
+
+:root {
+  /* Palette */
+  --bg: #05070D;
+  --surface: #0B1220;
+  --surface-2: #0F1A2E;
+  --navy: #0A1F44;
+  --blue: #1E6BFF;
+  --cyan: #38BDF8;
+  --text: #E6EDF7;
+  --muted: #8B98AD;
+  --border: rgba(56, 189, 248, 0.12);
+  --green: #22C55E;
+
+  /* Derived */
+  --border-strong: rgba(56, 189, 248, 0.24);
+  --glass: rgba(11, 18, 32, 0.62);
+  --glass-2: rgba(15, 26, 46, 0.55);
+  --glow-blue: rgba(30, 107, 255, 0.35);
+
+  /* Type */
+  --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Layout */
+  --container: 1240px;
+  --gutter: clamp(20px, 4vw, 40px);
+  --radius: 16px;
+  --radius-lg: 22px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+* { margin: 0; }
+
+html {
+  color-scheme: dark;
+  scroll-padding-top: 96px; /* keep focused/anchored targets clear of the fixed navbar */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* Subtle page grid, fading out toward the edges */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 100%);
+}
+
+img,
+svg,
+canvas { display: block; max-width: 100%; }
+
+/* Lucide placeholders reserve the icon's box until the <svg> replaces them */
+i[data-lucide] { display: inline-block; flex: none; width: 24px; height: 24px; }
+
+a { color: inherit; text-decoration: none; }
+
+button { font: inherit; color: inherit; }
+
+::selection { background: rgba(30, 107, 255, 0.45); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3, h4 {
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+p { text-wrap: pretty; }
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "calt" 0;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Elements animated on load stay hidden until GSAP sets their start state.
+   .js-anim is only added when motion is allowed; .is-ready is the failsafe. */
+.js-anim:not(.is-ready) [data-anim] { visibility: hidden; }
+
+/* Until js/main.js renders data.js into the page (removed right after; 4s failsafe in <head>) */
+.is-rendering .nav,
+.is-rendering main,
+.is-rendering .footer { visibility: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

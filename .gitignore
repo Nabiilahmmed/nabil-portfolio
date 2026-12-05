@@ -1,0 +1,12 @@
+# Reference material, originals (with EXIF) and local notes: never published
+_source/
+REPORT.md
+
+# Optimized photos that are not used on the site (kept locally only)
+assets/images/gallery/
+
+# Tooling / OS
+node_modules/
+.vscode/
+.DS_Store
+Thumbs.db
