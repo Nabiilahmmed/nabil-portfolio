@@ -108,7 +108,7 @@
   margin-top: 30px;
 }
 
-/* ---------- Visual: terminal, orbit, chips, avatar ---------- */
+/* ---------- Visual: terminal, orbit, chips, topology card ---------- */
 .hero__visual {
   position: relative;
   width: 100%;
@@ -159,11 +159,11 @@
 .hero__chips .chip--1 { top: 8px; left: -22px; color: var(--cyan); }
 .hero__chips .chip--2 { bottom: 22px; right: -18px; }
 
-.hero__visual .avatar {
+.hero__visual .topo {
   position: absolute;
   z-index: 2;
-  top: -18px;
-  right: -40px;
+  top: -78px;
+  right: -52px;
 }
 
 /* ---------- Scroll hint ---------- */
@@ -207,7 +207,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   .hero__visual { max-width: 480px; }
-  .hero__visual .avatar { --size: 124px; right: -24px; }
+  .hero__visual .topo { --topo-w: 196px; right: -22px; top: -50px; padding: 11px 11px 9px; }
 }
 
 @media (max-width: 900px) {
@@ -222,7 +222,7 @@
     padding: 34px 0 64px;
   }
   .hero__terminal-wrap .terminal { transform: rotateY(-5deg) rotateX(3deg); }
-  .hero__visual .avatar { --size: 112px; right: -8px; top: -12px; }
+  .hero__visual .topo { --topo-w: 188px; right: -10px; top: -36px; padding: 11px 11px 9px; }
   .hero__chips .chip--1 { left: -6px; }
   .hero__chips .chip--2 { right: -6px; bottom: 34px; }
   .hero__scroll { display: none; }
@@ -240,7 +240,7 @@
   .term__status { font-size: 11px; }
   .hero__terminal-wrap .terminal { transform: none; }
   .hero__orbit { width: 118%; }
-  .hero__visual .avatar { --size: 88px; right: -2px; top: -6px; }
+  .hero__visual .topo { display: none; } /* would cover the terminal lines on small phones */
   .hero__chips .chip { font-size: 11px; padding: 7px 11px; }
   .hero__chips .chip--1 { left: 2px; top: 8px; }
   .hero__chips .chip--2 { right: 4px; bottom: 30px; }

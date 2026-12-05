@@ -41,10 +41,10 @@ const SITE = {
     chips: ["+ IT SUPPORT", "⚡ NETWORK READY"],
     scrollHint: "SCROLL TO EXPLORE",
 
-    photo: {
-      src: "assets/images/nabil-avatar.jpg", // 400px square crop of the original photo
-      webp: "assets/images/nabil-avatar.webp",
-      alt: "Nabil Ahmed",
+    // Small network diagram over the terminal corner (UI text requested by owner)
+    topology: {
+      label: "network: online",
+      ariaLabel: "Network diagram: a router connected to a switch, which connects a PC, a server and a CCTV camera",
     },
 
     // page-1 terminal, typed line by line

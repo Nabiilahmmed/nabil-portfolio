@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Components: badge, status dot, buttons, chips, terminal, avatar, marquee
+   Components: badge, status dot, buttons, chips, terminal, topology card, marquee
    ========================================================================== */
 
 /* ---------- Status dot (pulsing green) ---------- */
@@ -217,62 +217,47 @@
   50% { opacity: 0; }
 }
 
-/* ---------- Avatar ---------- */
-.avatar {
-  --size: 148px;
-  position: relative;
-  width: var(--size);
-  height: var(--size);
-}
-.avatar__ring {
-  position: absolute;
-  inset: -7px;
-  border-radius: 50%;
-  background: conic-gradient(from 210deg, var(--cyan), var(--blue) 35%, transparent 60%, rgba(56, 189, 248, 0.6) 85%, var(--cyan));
-  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.55));
-}
-.avatar__frame {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--navy);
+/* ---------- Network topology card (hero) ---------- */
+.topo {
+  --topo-w: 236px;
+  width: var(--topo-w);
+  margin: 0;
+  padding: 14px 14px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(15, 26, 46, 0.82), rgba(11, 18, 32, 0.7));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
   box-shadow:
-    0 0 0 4px var(--bg),
-    0 0 40px rgba(30, 107, 255, 0.45),
-    0 20px 40px -10px rgba(0, 0, 0, 0.8);
-  isolation: isolate;
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 0 44px -16px rgba(30, 107, 255, 0.55),
+    0 24px 50px -22px rgba(0, 0, 0, 0.9);
 }
-.avatar__frame picture { display: contents; }
-.avatar__frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top;
-  filter: grayscale(1) contrast(1.12) brightness(0.95);
+.topo__svg { display: block; width: 100%; height: auto; overflow: visible; }
+.topo__link { fill: none; stroke: rgba(56, 189, 248, 0.3); stroke-width: 1; }
+.topo__tile { fill: rgba(10, 31, 68, 0.9); stroke: rgba(56, 189, 248, 0.32); stroke-width: 1; }
+.topo__node--router .topo__tile { stroke: rgba(30, 107, 255, 0.8); }
+.topo__halo { fill: none; stroke: var(--cyan); stroke-width: 1; opacity: 0; }
+.topo__icon {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
-/* Blue duotone: tint the greyscale photo, then deepen the light wall behind him */
-.avatar__frame::before,
-.avatar__frame::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
+.topo__packet { fill: #7DD3FC; opacity: 0; filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.95)); }
+.topo__status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 8px;
+  padding: 9px 2px 0;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
 }
-.avatar__frame::before {
-  background: linear-gradient(160deg, #38BDF8 0%, #1E6BFF 45%, #0A1F44 100%);
-  mix-blend-mode: color;
-  z-index: 1;
-}
-.avatar__frame::after {
-  background:
-    radial-gradient(circle at 50% 40%, transparent 42%, rgba(5, 7, 13, 0.55) 100%),
-    linear-gradient(180deg, rgba(10, 31, 68, 0.55), rgba(10, 31, 68, 0) 45%);
-  mix-blend-mode: multiply;
-  z-index: 2;
-}
+.topo__status .status-dot { width: 6px; height: 6px; }
 
 /* ---------- Marquee ---------- */
 .marquee {

@@ -44,12 +44,7 @@ const Render = (() => {
       .map((c, i) => `<span class="chip chip--${i + 1} mono" data-anim="chip">${esc(c)}</span>`)
       .join("");
 
-    slot("photo").innerHTML =
-      `<span class="avatar__ring" aria-hidden="true"></span>` +
-      `<span class="avatar__frame"><picture>` +
-      `<source type="image/webp" srcset="${esc(data.photo.webp)}">` +
-      `<img src="${esc(data.photo.src)}" alt="${esc(data.photo.alt)}" width="400" height="400" decoding="async" fetchpriority="high">` +
-      `</picture></span>`;
+    topology(slot("topology"), data.topology);
 
     slot("scroll").innerHTML = `<span>${esc(data.scrollHint)}</span><span class="hero__scroll-line" aria-hidden="true"></span>`;
 
@@ -100,6 +95,46 @@ const Render = (() => {
   const label = (l) =>
     `<p class="section-label mono" data-reveal><span class="section-label__num">${esc(l.num)}</span>` +
     `<span class="section-label__dash" aria-hidden="true">${esc(l.sep || "—")}</span><span>${esc(l.text)}</span></p>`;
+
+  /* ---------- Hero: network topology diagram (router > switch > PC / server / CCTV) ---------- */
+  // Lucide icon paths (24x24, stroke), drawn at 18px inside each tile
+  const TOPO_ICONS = {
+    router: '<rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6.01 18H6"/><path d="M10.01 18H10"/><path d="M15 10v4"/><path d="M17.84 7.17a4 4 0 0 0-5.66 0"/><path d="M20.66 4.34a8 8 0 0 0-11.31 0"/>',
+    switch: '<rect width="20" height="10" x="2" y="7" rx="2"/><path d="M6 12h.01"/><path d="M10 12h.01"/><path d="M14 12h.01"/><path d="M18 12h.01"/>',
+    pc: '<rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+    server: '<rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/>',
+    cctv: '<path d="M16.75 12h3.632a1 1 0 0 1 .894 1.447l-2.034 4.069a1 1 0 0 1-1.708.134l-2.124-2.97"/><path d="M17.106 9.053a1 1 0 0 1 .447 1.341l-3.106 6.211a1 1 0 0 1-1.342.447L3.61 12.3a2.92 2.92 0 0 1-1.3-3.91L3.69 5.6a2.92 2.92 0 0 1 3.92-1.3z"/><path d="M2 19h3.76a2 2 0 0 0 1.8-1.1L9 15"/><path d="M2 21v-4"/><path d="M7 9h.01"/>',
+  };
+  function topology(el, data) {
+    if (!el || !data) return;
+    const nodes = [
+      { id: "router", x: 106, y: 22, s: 38 },
+      { id: "switch", x: 106, y: 76, s: 34 },
+      { id: "pc", x: 34, y: 132, s: 32 },
+      { id: "server", x: 106, y: 132, s: 32 },
+      { id: "cctv", x: 178, y: 132, s: 32 },
+    ];
+    // Links; data-dir says which way the packet travels (1 = down from the router, -1 = up to it)
+    const links = [
+      { d: "M106 41 L106 59", dir: 1 },
+      { d: "M106 93 C106 108 34 102 34 116", dir: -1 },
+      { d: "M106 93 L106 116", dir: 1 },
+      { d: "M106 93 C106 108 178 102 178 116", dir: -1 },
+    ];
+    const node = (n) => `
+      <g class="topo__node topo__node--${n.id}" transform="translate(${n.x} ${n.y})">
+        <rect class="topo__halo" x="${-n.s / 2}" y="${-n.s / 2}" width="${n.s}" height="${n.s}" rx="10" data-topo-halo/>
+        <rect class="topo__tile" x="${-n.s / 2}" y="${-n.s / 2}" width="${n.s}" height="${n.s}" rx="10"/>
+        <g class="topo__icon" transform="translate(-9 -9) scale(0.75)">${TOPO_ICONS[n.id]}</g>
+      </g>`;
+    el.innerHTML = `
+      <svg class="topo__svg" viewBox="0 0 212 150" role="img" aria-label="${esc(data.ariaLabel)}">
+        ${links.map((l) => `<path class="topo__link" d="${l.d}" data-topo-link data-dir="${l.dir}"/>`).join("")}
+        ${links.map(() => `<circle class="topo__packet" r="2.6" cx="-10" cy="-10" data-topo-packet/>`).join("")}
+        ${nodes.map(node).join("")}
+      </svg>
+      <figcaption class="topo__status mono"><span class="status-dot" aria-hidden="true"></span>${esc(data.label)}</figcaption>`;
+  }
 
   /* ---------- 01 What I Do ---------- */
   function whatIDo(data) {

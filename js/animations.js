@@ -217,7 +217,7 @@ const Animations = (() => {
       .from(q('[data-anim="actions"] .btn'), { autoAlpha: 0, y: 18, stagger: 0.08 }, "-=0.65")
       .from(q('[data-anim="terminal"]'), { autoAlpha: 0, x: 70, duration: 1.2, ease: "expo.out" }, "-=0.9")
       .from(q('[data-anim="orbit"]'), { autoAlpha: 0, scale: 0.85, duration: 1.4 }, "<")
-      .from(q('[data-anim="photo"]'), { autoAlpha: 0, scale: 0.6, duration: 0.9, ease: "back.out(1.6)" }, "-=0.75")
+      .from(q('[data-anim="topo"]'), { autoAlpha: 0, y: 24, scale: 0.92, duration: 0.9 }, "-=0.75")
       .from(q('[data-anim="chip"]'), { autoAlpha: 0, scale: 0.7, duration: 0.6, ease: "back.out(2)", stagger: 0.12 }, "-=0.5")
       .from(q('[data-anim="scroll"]'), { autoAlpha: 0, y: 10, duration: 0.6 }, "-=0.3")
       .add(() => split && split.revert()) // restore real text (kerning) once chars have landed
@@ -230,6 +230,66 @@ const Animations = (() => {
     q('[data-anim="chip"]').forEach((chip, i) => {
       gsap.to(chip, { y: i ? 7 : -7, duration: 2.6 + i * 0.5, ease: "sine.inOut", yoyo: true, repeat: -1 });
     });
+  }
+
+  /* ---------- Hero: topology diagram. Packets travel the links, nodes pulse, card floats (desktop).
+     Loops pause while the hero is off screen or the tab is hidden; static on reduced motion. ---------- */
+  function initTopology(card, hero) {
+    if (!card || !hero) return;
+    gsap.matchMedia().add(
+      { motion: "(min-width: 561px) and (prefers-reduced-motion: no-preference)", // hidden below 561px (CSS)
+        desktop: "(min-width: 901px) and (prefers-reduced-motion: no-preference)" },
+      (ctx) => {
+        if (!ctx.conditions.motion) return;
+        const loops = [];
+        const links = [...card.querySelectorAll("[data-topo-link]")];
+        const packets = [...card.querySelectorAll("[data-topo-packet]")];
+
+        links.forEach((path, i) => {
+          const dot = packets[i];
+          const len = path.getTotalLength();
+          const up = path.dataset.dir === "-1";
+          const p = { t: 0 };
+          loops.push(gsap.to(p, {
+            t: 1,
+            duration: 2.4,
+            ease: "sine.inOut",
+            repeat: -1,
+            repeatDelay: 1.4,
+            delay: 0.4 + i * 0.75,
+            onUpdate: () => {
+              const pt = path.getPointAtLength((up ? 1 - p.t : p.t) * len);
+              dot.setAttribute("cx", pt.x.toFixed(2));
+              dot.setAttribute("cy", pt.y.toFixed(2));
+              dot.style.opacity = Math.sin(Math.PI * p.t).toFixed(3); // fade in/out at the ends
+            },
+          }));
+        });
+
+        loops.push(gsap.fromTo(card.querySelectorAll("[data-topo-halo]"),
+          { opacity: 0.5, scale: 1 },
+          { opacity: 0, scale: 1.4, duration: 2.2, ease: "sine.out", transformOrigin: "50% 50%",
+            stagger: { each: 0.7, repeat: -1, repeatDelay: 1.3 } }));
+
+        if (ctx.conditions.desktop) {
+          loops.push(gsap.to(card, { y: -8, duration: 3.2, ease: "sine.inOut", yoyo: true, repeat: -1 }));
+        }
+
+        let inView = true;
+        const sync = () => loops.forEach((t) => (inView && !document.hidden ? t.resume() : t.pause()));
+        const st = ScrollTrigger.create({
+          trigger: hero, start: "top bottom", end: "bottom top",
+          onToggle: (self) => { inView = self.isActive; sync(); },
+        });
+        inView = st.isActive;
+        sync();
+        document.addEventListener("visibilitychange", sync);
+        return () => {
+          document.removeEventListener("visibilitychange", sync);
+          packets.forEach((d) => (d.style.opacity = ""));
+        };
+      }
+    );
   }
 
   /* ---------- 01 What I Do: active word driven by scroll (desktop) / timer (mobile) ---------- */
@@ -855,6 +915,7 @@ const Animations = (() => {
     await runPreloader(fontsReady);
     if (hero) heroIntro(hero);
     else root.classList.add("is-ready");
+    initTopology(document.querySelector("[data-topo]"), hero);
 
     initProgress();
     initNav();
