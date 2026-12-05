@@ -378,6 +378,31 @@ const Animations = (() => {
     );
   }
 
+  /* ---------- 02 About: portrait fades up, then a gentle parallax (desktop, motion allowed) ---------- */
+  function initAboutPortrait(fig) {
+    if (!fig) return;
+    const img = fig.querySelector("[data-about-photo]");
+    gsap.matchMedia().add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+      gsap.from(fig, {
+        opacity: 0,
+        y: 40,
+        duration: 1.1,
+        ease: "power3.out",
+        scrollTrigger: { trigger: fig, start: "top 85%", once: true },
+      });
+      // Image is scaled up a little so it can drift inside the frame without showing edges
+      gsap.fromTo(
+        img,
+        { scale: 1.1, yPercent: -4 },
+        {
+          yPercent: 4,
+          ease: "none",
+          scrollTrigger: { trigger: fig, start: "top bottom", end: "bottom top", scrub: true },
+        }
+      );
+    });
+  }
+
   /* ---------- 03 Selected Technical Work: counter, card reveal, Flip filtering ---------- */
   function initWork(section) {
     if (!section) return;
@@ -401,7 +426,8 @@ const Animations = (() => {
       });
     }
 
-    // Cards rise in batches as they scroll into view
+    // Cards rise in batches as they scroll into view; once revealed, GSAP's inline styles are dropped
+    const RESET = "opacity,visibility,transform,translate,rotate,scale";
     let revealed = reduce;
     let batchTriggers = [];
     if (!reduce) {
@@ -410,19 +436,25 @@ const Animations = (() => {
         start: "top 90%",
         once: true,
         onEnter: (batch) =>
-          gsap.to(batch, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: "auto" }),
+          gsap.to(batch, {
+            opacity: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.08, overwrite: "auto",
+            onComplete: () => gsap.set(batch, { clearProps: RESET }),
+          }),
       });
     }
-    // Once the user filters, every card must be in its resting state for Flip to measure
+    // Before the first filter every card must be in its resting state (never-revealed ones included)
     const revealAll = () => {
       if (revealed) return;
       revealed = true;
       batchTriggers.forEach((t) => t.kill());
+      batchTriggers = [];
       gsap.killTweensOf(cards);
-      gsap.set(cards, { opacity: 1, y: 0 });
+      gsap.set(cards, { clearProps: RESET });
     };
 
+    // Filtering only toggles .is-hidden on the existing cards (no re-render), Flip animates the change
     let current = "all";
+    let flip = null;
     buttons.forEach((btn) =>
       btn.addEventListener("click", () => {
         const filter = btn.dataset.filter;
@@ -430,6 +462,11 @@ const Animations = (() => {
         current = filter;
         buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
         revealAll();
+
+        // A click during a running animation: stop it and start from a clean state
+        if (flip) { flip.progress(1); flip = null; }
+        gsap.killTweensOf(cards);
+        gsap.set(cards, { clearProps: RESET });
 
         const state = Flip.getState(cards);
         let shown = 0;
@@ -441,19 +478,22 @@ const Animations = (() => {
         if (status) status.textContent = `${shown} / ${cards.length}`;
 
         if (reduce) {
-          gsap.set(cards, { opacity: 1, scale: 1 });
           ScrollTrigger.refresh();
           return;
         }
-        Flip.from(state, {
-          duration: 0.75,
+        flip = Flip.from(state, {
+          duration: 0.7,
           ease: "power3.inOut",
           absolute: true,
           stagger: 0.03,
           onEnter: (els) =>
-            gsap.fromTo(els, { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.55, delay: 0.2, ease: "power3.out" }),
-          onLeave: (els) => gsap.to(els, { autoAlpha: 0, scale: 0.88, duration: 0.35, ease: "power2.in" }),
-          onComplete: () => ScrollTrigger.refresh(),
+            gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, delay: 0.15, ease: "power3.out" }),
+          onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.3, ease: "power2.in" }),
+          onComplete: () => {
+            flip = null;
+            gsap.set(cards, { clearProps: RESET });
+            ScrollTrigger.refresh();
+          },
         });
       })
     );
@@ -788,6 +828,7 @@ const Animations = (() => {
     initLabelScramble();
     initScrollReveals();
     initCards();
+    initAboutPortrait(document.querySelector("[data-about-portrait]"));
     initWork(document.querySelector(".work"));
     initTimeline(document.querySelector("[data-tl]"));
     initStack(document.querySelector(".stack"));

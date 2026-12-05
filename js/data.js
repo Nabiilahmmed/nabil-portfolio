@@ -83,6 +83,26 @@ const SITE = {
     heading: { lead: "I Keep IT Systems", outline: "Running." }, // "I Keep IT Systems Running."
     subline: "Secure. Reliable. Connected.",
     intro: "I am an IT & Network Support Specialist with over 2 years of hands-on experience in network infrastructure, system administration, technical troubleshooting, and cybersecurity. My focus is on minimizing downtime, resolving technical issues, and maintaining secure and reliable IT environments.",
+    // Large portrait: 1000x1250 crop (mid-chest up) of _source/references/nabil-original.jpg
+    portrait: {
+      src: "assets/images/nabil-portrait.jpg",
+      webp: "assets/images/nabil-portrait.webp",
+      width: 1000,
+      height: 1250,
+      alt: "Nabil Ahmed",
+    },
+    // Quick facts requested by owner, built only from existing data (hero, experience, contact)
+    facts: [
+      { icon: "map-pin", text: "Dubai, UAE" },
+      { icon: "briefcase", text: "2+ Years Experience" },
+      { icon: "graduation-cap", text: "B.Sc. Computer Science & IT, Menoufia University (2024)" },
+      { icon: "circle-check", text: "Open to opportunities", status: true },
+    ],
+    // UI labels requested by owner; "cv" resolves to SITE.links.cv
+    actions: [
+      { label: "Contact Me", href: "#contact", variant: "primary", icon: "message-circle" },
+      { label: "View My CV", link: "cv", variant: "outline", icon: "file-text" },
+    ],
     pillars: [
       {
         num: "01",

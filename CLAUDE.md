@@ -25,6 +25,7 @@ js/animations.js           GSAP / ScrollTrigger / SplitText / Lenis setup
 js/lightbox.js             project photo viewer (<dialog>, arrows/keyboard, before/after slider)
 js/main.js                 entry point: render, then init icons + animations
 assets/images/nabil.jpg    Nabil's photo (800px web version; original in _source/references/nabil-original.jpg)
+assets/images/nabil-portrait.jpg  1000x1250 portrait crop for 02 About (+ .webp)
 assets/images/projects/    Nabil's own project photos: <project-id>-1.jpg / -before / -after (+ .webp), see CREDITS.md
 assets/images/gallery/     optimized photos that match no project (not used on the site yet)
 assets/cv/                 (unused: the CV is hosted on Google Drive, see links.cv)

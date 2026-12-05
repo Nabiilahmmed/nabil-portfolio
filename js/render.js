@@ -127,16 +127,43 @@ const Render = (() => {
   function about(data) {
     const el = $("[data-about]");
     if (!el) return;
+    const ph = data.portrait;
+    const actions = data.actions
+      .filter((a) => !a.link || hasLink(a.link))
+      .map((a) => {
+        const attrs = a.link ? link(a.link).attrs : `href="${esc(a.href)}"`;
+        return `<a class="btn btn--${a.variant}" ${attrs} data-magnetic>${icon(a.icon)}<span>${esc(a.label)}</span></a>`;
+      })
+      .join("");
     el.innerHTML = `
-      <div class="about__head">
-        <div class="about__heading">
+      <div class="about__profile">
+        <figure class="about__portrait" data-about-portrait>
+          <div class="about__frame">
+            <picture>
+              <source type="image/webp" srcset="${esc(ph.webp)}">
+              <img src="${esc(ph.src)}" alt="${esc(ph.alt)}" width="${ph.width}" height="${ph.height}"
+                   loading="lazy" decoding="async" data-about-photo>
+            </picture>
+          </div>
+        </figure>
+        <div class="about__body">
           ${label(data.label)}
           <h2 class="section-title" id="about-title" data-split-words>
             ${esc(data.heading.lead)} <span class="outline-text">${esc(data.heading.outline)}</span>
           </h2>
           <p class="about__subline mono" data-reveal>${esc(data.subline)}</p>
+          <p class="about__intro" data-reveal>${esc(data.intro)}</p>
+          <ul class="about__facts" data-reveal>
+            ${data.facts
+              .map(
+                (f) => `<li class="about__fact${f.status ? " about__fact--status" : ""}">${
+                  f.status ? '<span class="status-dot" aria-hidden="true"></span>' : icon(f.icon)
+                }<span>${esc(f.text)}</span></li>`
+              )
+              .join("")}
+          </ul>
+          <div class="about__actions" data-reveal>${actions}</div>
         </div>
-        <p class="about__intro" data-reveal>${esc(data.intro)}</p>
       </div>
       <div class="about__cards">
         ${data.pillars
