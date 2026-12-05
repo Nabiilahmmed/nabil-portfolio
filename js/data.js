@@ -318,10 +318,10 @@ const SITE = {
       tags: ["Cisco IOS", "Switching", "CLI"],
       icon: "network",
       images: [
-        { src: "assets/images/projects/cisco-switch-configuration-1.jpg", width: 1400, height: 740, type: "photo",
+        { src: "assets/images/projects/cisco-switch-configuration-1-1200.jpg", width: 1200, height: 634, type: "photo",
           alt: "Cisco C3850 switch CLI showing the output of the show vlan command",
           caption: "show vlan output on a Cisco C3850 switch" },
-        { src: "assets/images/projects/cisco-switch-configuration-2.jpg", width: 1400, height: 731, type: "photo",
+        { src: "assets/images/projects/cisco-switch-configuration-2-1200.jpg", width: 1200, height: 626, type: "photo",
           alt: "Cisco switch CLI configuring speed and duplex on interface GigabitEthernet3/0/2",
           caption: "Setting speed and duplex on interface Gi3/0/2" },
       ],
@@ -334,7 +334,7 @@ const SITE = {
       tags: ["RJ45", "Ethernet", "Cabling"],
       icon: "cable",
       images: [
-        { src: "assets/images/projects/ethernet-cable-termination-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/ethernet-cable-termination-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Orange Ethernet cable with a crimped RJ45 connector, crimping tool on the desk behind it",
           caption: "RJ45 connector crimped onto an Ethernet cable" },
       ],
@@ -347,7 +347,7 @@ const SITE = {
       tags: ["Network Rack", "Infrastructure", "Cabling"],
       icon: "server",
       images: [
-        { src: "assets/images/projects/network-rack-organization-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/network-rack-organization-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Network rack door with a printed patch panel port map for Rack Floor 2",
           caption: "Printed patch panel map on the rack door" },
       ],
@@ -360,10 +360,10 @@ const SITE = {
       tags: ["Patch Panel", "Cable Management"],
       icon: "plug",
       images: [
-        { src: "assets/images/projects/network-cable-management-before.jpg", width: 906, height: 790, type: "before",
+        { src: "assets/images/projects/network-cable-management-before-906.jpg", width: 906, height: 790, type: "before",
           alt: "Wall-mounted network rack with tangled orange Ethernet cables",
           caption: "Rack cabling before reorganizing" },
-        { src: "assets/images/projects/network-cable-management-after.jpg", width: 906, height: 790, type: "after",
+        { src: "assets/images/projects/network-cable-management-after-906.jpg", width: 906, height: 790, type: "after",
           alt: "The same network rack with Ethernet cables bundled along the shelf and two routers placed below",
           caption: "Rack cabling after reorganizing" },
       ],
@@ -378,7 +378,7 @@ const SITE = {
       tags: ["Windows Server", "Backup", "Data Protection"],
       icon: "database-backup",
       images: [
-        { src: "assets/images/projects/windows-server-backup-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/windows-server-backup-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Windows Server Backup wizard on a laptop screen with a backup in progress",
           caption: "Backup Once wizard in Windows Server Backup" },
       ],
@@ -400,7 +400,7 @@ const SITE = {
       tags: ["Windows", "OS Deployment", "Workstations"],
       icon: "monitor-down",
       images: [
-        { src: "assets/images/projects/operating-system-deployment-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/operating-system-deployment-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Windows Setup language selection screen on a desktop monitor",
           caption: "Windows Setup on a workstation" },
       ],
@@ -413,7 +413,7 @@ const SITE = {
       tags: ["BIOS", "UEFI", "Bootable USB"],
       icon: "cpu",
       images: [
-        { src: "assets/images/projects/bios-boot-configuration-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/bios-boot-configuration-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Boot device selection menu listing UEFI and legacy boot sources",
           caption: "Boot device selection menu" },
       ],
@@ -428,7 +428,7 @@ const SITE = {
       tags: ["TeamViewer", "Remote Support", "Troubleshooting"],
       icon: "screen-share",
       images: [
-        { src: "assets/images/projects/remote-technical-support-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/remote-technical-support-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "TeamViewer Remote Control window on a laptop, with the ID and password blurred",
           caption: "TeamViewer Remote Control screen (ID and password blurred)" },
       ],
@@ -441,7 +441,7 @@ const SITE = {
       tags: ["macOS", "Bluetooth", "Peripherals"],
       icon: "bluetooth",
       images: [
-        { src: "assets/images/projects/macos-wireless-device-support-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/macos-wireless-device-support-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "macOS Bluetooth settings showing a Bluetooth mouse and a Surface keyboard connected",
           caption: "Bluetooth mouse and keyboard connected in macOS settings" },
       ],
@@ -454,7 +454,7 @@ const SITE = {
       tags: ["Data Recovery", "Hiren’s BootCD", "Troubleshooting"],
       icon: "life-buoy",
       images: [
-        { src: "assets/images/projects/data-recovery-system-rescue-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/data-recovery-system-rescue-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Hiren's BootCD PE desktop with File Explorer copying files from drive C",
           caption: "Copying files from drive C in Hiren's BootCD PE" },
       ],
@@ -478,7 +478,7 @@ const SITE = {
       tags: ["CCTV", "Diagnostics", "Troubleshooting"],
       icon: "wrench",
       images: [
-        { src: "assets/images/projects/cctv-system-troubleshooting-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/cctv-system-troubleshooting-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "Three NVR monitors showing camera grids, several channels reading No Signal; camera feeds blurred",
           caption: "NVR camera grid with No Signal channels (feeds blurred)" },
       ],
@@ -491,7 +491,7 @@ const SITE = {
       tags: ["IP Cameras", "TCP/IP", "Network Configuration"],
       icon: "camera",
       images: [
-        { src: "assets/images/projects/ip-camera-network-configuration-1.jpg", width: 1200, height: 1600, type: "photo",
+        { src: "assets/images/projects/ip-camera-network-configuration-1-1200.jpg", width: 1200, height: 1600, type: "photo",
           alt: "NVR network settings screen with IPv4 address, subnet mask, gateway and DNS fields, network rack above",
           caption: "NVR network settings: IPv4 address, gateway and DNS" },
       ],
@@ -506,10 +506,10 @@ const SITE = {
       tags: ["Hardware", "PC Maintenance", "Preventive Maintenance"],
       icon: "fan",
       images: [
-        { src: "assets/images/projects/preventive-hardware-maintenance-before.jpg", width: 900, height: 685, type: "before",
+        { src: "assets/images/projects/preventive-hardware-maintenance-before-900.jpg", width: 900, height: 685, type: "before",
           alt: "Dust-covered hard drive being removed from a workstation",
           caption: "Hard drive and case interior before cleaning" },
-        { src: "assets/images/projects/preventive-hardware-maintenance-after.jpg", width: 900, height: 685, type: "after",
+        { src: "assets/images/projects/preventive-hardware-maintenance-after-900.jpg", width: 900, height: 685, type: "after",
           alt: "Clean hard drive being placed back into the workstation",
           caption: "Hard drive and case interior after cleaning" },
       ],
@@ -522,10 +522,10 @@ const SITE = {
       tags: ["CPU", "Thermal Paste", "Cooling"],
       icon: "thermometer",
       images: [
-        { src: "assets/images/projects/cpu-cooling-thermal-maintenance-before.jpg", width: 900, height: 740, type: "before",
+        { src: "assets/images/projects/cpu-cooling-thermal-maintenance-before-900.jpg", width: 900, height: 740, type: "before",
           alt: "CPU heatsink fins and fan covered in dust",
           caption: "Heatsink and fan before cleaning" },
-        { src: "assets/images/projects/cpu-cooling-thermal-maintenance-after.jpg", width: 900, height: 740, type: "after",
+        { src: "assets/images/projects/cpu-cooling-thermal-maintenance-after-900.jpg", width: 900, height: 740, type: "after",
           alt: "The same CPU heatsink and fan after the dust was removed",
           caption: "Heatsink and fan after cleaning" },
       ],

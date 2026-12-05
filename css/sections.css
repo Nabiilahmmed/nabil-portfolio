@@ -644,8 +644,7 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-top: clamp(44px, 7vh, 64px);
-  position: relative;
-  z-index: 4; /* stays clickable above cards that Flip moves */
+  position: relative; /* anchors the sliding highlight */
 }
 
 .work__grid {
@@ -858,10 +857,7 @@
 @media (max-width: 900px) {
   .work__head { flex-direction: column; align-items: flex-start; }
 }
-@media (max-width: 699.98px) {
-  .work__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-  .work__counter { gap: 16px; padding: 16px 20px; }
-  .work__stat-label { font-size: 11px; letter-spacing: 0.08em; }
+@media (max-width: 767.98px) {
   /* Tabs scroll horizontally instead of wrapping into a tall block */
   .work__filters {
     flex-wrap: nowrap;
@@ -873,6 +869,11 @@
     mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent);
   }
   .work__filters::-webkit-scrollbar { display: none; }
+}
+@media (max-width: 699.98px) {
+  .work__grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .work__counter { gap: 16px; padding: 16px 20px; }
+  .work__stat-label { font-size: 11px; letter-spacing: 0.08em; }
 }
 
 /* ================== 04 EXPERIENCE / EDUCATION ================== */

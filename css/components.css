@@ -410,6 +410,7 @@
   transition: color 0.3s, border-color 0.3s, background-color 0.3s, box-shadow 0.35s var(--ease-out);
 }
 .filter:hover { color: var(--text); border-color: var(--border-strong); }
+.filter { position: relative; z-index: 1; transition: color 0.3s, border-color 0.3s, background-color 0.3s; }
 .filter__num { font-size: 11px; color: rgba(56, 189, 248, 0.6); }
 .filter__count { font-size: 11.5px; color: rgba(139, 152, 173, 0.8); }
 .filter[aria-pressed="true"] {
@@ -418,6 +419,21 @@
   color: #fff;
   box-shadow: 0 0 24px -6px rgba(30, 107, 255, 0.55);
 }
+/* Sliding highlight behind the active tab (JS positions it and adds .has-glider) */
+.filter__glider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border: 1px solid rgba(30, 107, 255, 0.7);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(30, 107, 255, 0.28), rgba(30, 107, 255, 0.12));
+  box-shadow: 0 0 24px -6px rgba(30, 107, 255, 0.55);
+  pointer-events: none;
+  opacity: 0;
+}
+.has-glider .filter__glider { opacity: 1; }
+.has-glider .filter[aria-pressed="true"] { border-color: transparent; background: transparent; box-shadow: none; }
 .filter[aria-pressed="true"] .filter__num,
 .filter[aria-pressed="true"] .filter__count { color: var(--cyan); }
 
@@ -514,8 +530,15 @@
 }
 
 /* ---------- Custom cursor ---------- */
-.has-cursor,
-.has-cursor * { cursor: none !important; }
+/* Native cursor is hidden only on real mouse devices, and never while a <dialog> is open:
+   showModal() puts the dialog in the browser top layer, above the custom cursor element. */
+@media (hover: hover) and (pointer: fine) {
+  html.has-cursor:not(.dialog-open),
+  html.has-cursor:not(.dialog-open) * { cursor: none !important; }
+}
+html.dialog-open .cursor { display: none; }
+.lightbox { cursor: auto; }
+.lightbox button { cursor: pointer; }
 .cursor {
   position: fixed;
   inset: 0;
@@ -889,4 +912,25 @@ html.scroll-locked { overflow: hidden; }
   .lightbox__info { padding: 0; }
   .lb-media img { max-height: 62vh; }
   .lb-compare { --maxh: 62vh; }
+}
+
+/* ---------- Image loading: navy shimmer behind, image fades in when loaded ---------- */
+.img-skel {
+  background-color: var(--surface);
+  background-image: linear-gradient(110deg, transparent 30%, rgba(30, 107, 255, 0.09) 50%, transparent 70%);
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  animation: img-shimmer 1.6s ease-in-out infinite;
+}
+.img-skel:has(img.is-loaded) { animation: none; background-image: none; }
+@keyframes img-shimmer {
+  from { background-position: 130% 0; }
+  to { background-position: -130% 0; }
+}
+.js-anim img[data-fade] { opacity: 0; transition: opacity 0.6s ease; }
+.js-anim .project__visual--photo img[data-fade] { transition: opacity 0.6s ease, transform 0.8s var(--ease-out); }
+.js-anim img[data-fade].is-loaded { opacity: 1; }
+@media (prefers-reduced-motion: reduce) {
+  .img-skel { animation: none; }
+  .js-anim img[data-fade] { transition: none; }
 }

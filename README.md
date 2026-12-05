@@ -8,7 +8,7 @@ One-page portfolio for **Nabil Ahmed**, IT & Network Support Specialist.
 ## Stack
 
 - Plain HTML, CSS and vanilla JavaScript (no build step, no npm)
-- [GSAP 3](https://gsap.com/) (ScrollTrigger, SplitText, Flip) and [Lenis](https://lenis.darkroom.engineering/) smooth scroll
+- [GSAP 3](https://gsap.com/) (ScrollTrigger, SplitText) and [Lenis](https://lenis.darkroom.engineering/) smooth scroll
 - [Lucide](https://lucide.dev/) icons, Space Grotesk + JetBrains Mono (Google Fonts)
 - Libraries load from the jsDelivr CDN; `prefers-reduced-motion` is respected
 

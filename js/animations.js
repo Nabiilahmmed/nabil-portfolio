@@ -403,7 +403,7 @@ const Animations = (() => {
     });
   }
 
-  /* ---------- 03 Selected Technical Work: counter, card reveal, Flip filtering ---------- */
+  /* ---------- 03 Selected Technical Work: counter, card reveal, filtering ---------- */
   function initWork(section) {
     if (!section) return;
     const reduce = prefersReduced();
@@ -452,49 +452,83 @@ const Animations = (() => {
       gsap.set(cards, { clearProps: RESET });
     };
 
-    // Filtering only toggles .is-hidden on the existing cards (no re-render), Flip animates the change
+    // Sliding highlight behind the active tab
+    const filtersBar = section.querySelector(".work__filters");
+    const glider = section.querySelector("[data-filter-glider]");
+    const moveGlider = (btn, instant) => {
+      if (!glider || !btn) return;
+      gsap.to(glider, {
+        x: btn.offsetLeft, y: btn.offsetTop, width: btn.offsetWidth, height: btn.offsetHeight,
+        duration: instant || reduce ? 0 : 0.45, ease: "power3.out", overwrite: true,
+      });
+    };
+    const activeBtn = () => buttons.find((b) => b.getAttribute("aria-pressed") === "true");
+    if (glider && filtersBar) {
+      const place = () => moveGlider(activeBtn(), true);
+      place();
+      filtersBar.classList.add("has-glider");
+      document.fonts && document.fonts.ready.then(place); // tab widths change when the fonts arrive
+      new ResizeObserver(place).observe(filtersBar);
+    }
+    // On a scrolling tab row (mobile), bring the active tab to the middle
+    const centerTab = (btn) => {
+      if (!filtersBar || filtersBar.scrollWidth <= filtersBar.clientWidth) return;
+      filtersBar.scrollTo({
+        left: btn.offsetLeft - (filtersBar.clientWidth - btn.offsetWidth) / 2,
+        behavior: reduce ? "auto" : "smooth",
+      });
+    };
+
+    // Filtering only toggles .is-hidden on the existing cards (no re-render, no layout animation):
+    // visible cards fade out (0.2s), the matching ones fade up (0.35s, opacity/transform only).
+    const grid = section.querySelector(".work__grid");
+    const matches = (card, filter) => filter === "all" || card.dataset.category === filter;
     let current = "all";
-    let flip = null;
+    let tl = null;
+
+    const finish = () => {
+      gsap.set(cards, { clearProps: RESET });
+      grid.style.minHeight = "";
+      ScrollTrigger.refresh();
+    };
+
     buttons.forEach((btn) =>
       btn.addEventListener("click", () => {
         const filter = btn.dataset.filter;
         if (filter === current) return;
         current = filter;
         buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        moveGlider(btn);
+        centerTab(btn);
         revealAll();
 
-        // A click during a running animation: stop it and start from a clean state
-        if (flip) { flip.progress(1); flip = null; }
-        gsap.killTweensOf(cards);
-        gsap.set(cards, { clearProps: RESET });
+        const shown = cards.filter((c) => matches(c, filter));
+        if (status) status.textContent = `${shown.length} / ${cards.length}`;
+        const apply = () => cards.forEach((c) => c.classList.toggle("is-hidden", !matches(c, filter)));
 
-        const state = Flip.getState(cards);
-        let shown = 0;
-        cards.forEach((card) => {
-          const match = filter === "all" || card.dataset.category === filter;
-          card.classList.toggle("is-hidden", !match);
-          if (match) shown++;
-        });
-        if (status) status.textContent = `${shown} / ${cards.length}`;
+        // Interrupt a running switch cleanly: stop it, keep whatever is on screen as the start state
+        if (tl) { tl.kill(); tl = null; }
+        gsap.killTweensOf(cards);
 
         if (reduce) {
-          ScrollTrigger.refresh();
+          apply();
+          finish();
           return;
         }
-        flip = Flip.from(state, {
-          duration: 0.7,
-          ease: "power3.inOut",
-          absolute: true,
-          stagger: 0.03,
-          onEnter: (els) =>
-            gsap.fromTo(els, { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.5, delay: 0.15, ease: "power3.out" }),
-          onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.9, duration: 0.3, ease: "power2.in" }),
-          onComplete: () => {
-            flip = null;
-            gsap.set(cards, { clearProps: RESET });
-            ScrollTrigger.refresh();
-          },
-        });
+
+        // Keep the grid height while cards swap so the page below doesn't jump
+        if (!grid.style.minHeight) grid.style.minHeight = `${grid.offsetHeight}px`;
+        const visible = cards.filter((c) => !c.classList.contains("is-hidden"));
+        tl = gsap.timeline({ onComplete: () => { tl = null; finish(); } });
+        tl.to(visible, { opacity: 0, scale: 0.96, duration: 0.2, ease: "power1.in" })
+          .add(() => {
+            apply();
+            gsap.set(shown, { opacity: 0, y: 18, scale: 1 });
+          })
+          .to(shown, {
+            opacity: 1, y: 0, duration: 0.35, ease: "power2.out",
+            stagger: Math.min(0.04, 0.3 / shown.length),
+          });
       })
     );
   }
@@ -802,7 +836,7 @@ const Animations = (() => {
 
   /* ---------- Public ---------- */
   async function init() {
-    gsap.registerPlugin(ScrollTrigger, SplitText, Flip);
+    gsap.registerPlugin(ScrollTrigger, SplitText);
     initSmoothScroll();
     initAnchors();
     initCursor();

@@ -138,11 +138,11 @@ const Render = (() => {
     el.innerHTML = `
       <div class="about__profile">
         <figure class="about__portrait" data-about-portrait>
-          <div class="about__frame">
+          <div class="about__frame img-skel">
             <picture>
               <source type="image/webp" srcset="${esc(ph.webp)}">
               <img src="${esc(ph.src)}" alt="${esc(ph.alt)}" width="${ph.width}" height="${ph.height}"
-                   loading="lazy" decoding="async" data-about-photo>
+                   loading="lazy" decoding="async" data-fade data-about-photo>
             </picture>
           </div>
         </figure>
@@ -182,13 +182,40 @@ const Render = (() => {
 
   /* ---------- 03 Selected Technical Work ---------- */
   /* ---------- Project photos (shared by the cards and the lightbox) ---------- */
+  // Card image width: 1 column below 700px, 2 up to 1100px, 3 above (grid max ~1200px)
+  const CARD_SIZES = "(max-width: 699px) calc(100vw - 40px), (max-width: 1100px) calc(50vw - 60px), 380px";
   const webpOf = (src) => src.replace(/\.jpe?g$/i, ".webp");
   const hasPair = (p) => p.images.some((i) => i.type === "before") && p.images.some((i) => i.type === "after");
   const coverImage = (p) => p.images.find((i) => i.type === "after") || p.images[0] || null;
-  function picture(img, { lazy = false, cls = "" } = {}) {
-    return `<picture${cls ? ` class="${cls}"` : ""}><source type="image/webp" srcset="${esc(webpOf(img.src))}">` +
-      `<img src="${esc(img.src)}" alt="${esc(img.alt)}" width="${img.width}" height="${img.height}"` +
-      `${lazy ? ' loading="lazy"' : ""} decoding="async"></picture>`;
+  /* Project photos come in sizes <name>-480 / -800 / -<max> (.jpg + .webp); data.js points at the largest.
+     With `sizes` the browser picks a size from the srcset (cards); without it only the largest is used (viewer). */
+  const variants = (img) => {
+    const m = img.src.match(/^(.*)-(\d+)\.jpe?g$/);
+    if (!m) return null;
+    const max = +m[2];
+    return { base: m[1], widths: [480, 800].filter((w) => w < max).concat(max) };
+  };
+  function picture(img, { lazy = false, cls = "", sizes = "" } = {}) {
+    const v = variants(img);
+    let webp = webpOf(img.src), jpgSet = "", src = img.src;
+    if (v && sizes) {
+      const set = (ext) => v.widths.map((w) => `${v.base}-${w}.${ext} ${w}w`).join(", ");
+      webp = set("webp");
+      jpgSet = ` srcset="${esc(set("jpg"))}" sizes="${esc(sizes)}"`;
+      src = `${v.base}-${v.widths[Math.min(1, v.widths.length - 1)]}.jpg`;
+    }
+    return `<picture${cls ? ` class="${cls}"` : ""}><source type="image/webp" srcset="${esc(webp)}"${sizes ? ` sizes="${esc(sizes)}"` : ""}>` +
+      `<img src="${esc(src)}"${jpgSet} alt="${esc(img.alt)}" width="${img.width}" height="${img.height}"` +
+      `${lazy ? ' loading="lazy"' : ""} decoding="async" data-fade></picture>`;
+  }
+
+  /* Images with data-fade start transparent over a shimmer and fade in once loaded */
+  const markLoaded = (img) => img.classList.add("is-loaded");
+  document.addEventListener("load", (e) => { if (e.target.matches && e.target.matches("img[data-fade]")) markLoaded(e.target); }, true);
+  document.addEventListener("error", (e) => { if (e.target.matches && e.target.matches("img[data-fade]")) markLoaded(e.target); }, true);
+  // Cached images can finish before the listener sees them
+  function settleImages(root = document) {
+    root.querySelectorAll("img[data-fade]:not(.is-loaded)").forEach((img) => { if (img.complete) markLoaded(img); });
   }
 
   function work(data, categories, projects) {
@@ -204,8 +231,8 @@ const Render = (() => {
       const badge = hasPair(p)
         ? g.beforeAfter
         : p.images.length > 1 ? `${p.images.length} ${g.photos}` : "";
-      return `<div class="project__visual project__visual--photo">
-             ${picture(img, { lazy: true })}
+      return `<div class="project__visual project__visual--photo img-skel">
+             ${picture(img, { lazy: true, sizes: CARD_SIZES })}
              <span class="project__badge mono" aria-hidden="true">${badge ? `<span>${esc(badge)}</span>` : ""}<i data-lucide="maximize-2"></i></span>
            </div>`;
     };
@@ -264,6 +291,7 @@ const Render = (() => {
       <div class="work__filters" role="group" aria-label="Filter projects by category" data-reveal>
         ${tab("all", data.allLabel, projects.length, "", true)}
         ${categories.map((c) => tab(c.id, c.name, countIn(c.id), c.num, false)).join("")}
+        <span class="filter__glider" aria-hidden="true" data-filter-glider></span>
       </div>
       <p class="sr-only" aria-live="polite" data-filter-status></p>
 
@@ -531,5 +559,5 @@ const Render = (() => {
       </nav>`;
   }
 
-  return { nav, hero, whatIDo, about, work, experience, stack, contact, footer, photos: { picture, hasPair, coverImage }, esc };
+  return { nav, hero, whatIDo, about, work, experience, stack, contact, footer, photos: { picture, hasPair, coverImage, variants, settleImages }, esc };
 })();

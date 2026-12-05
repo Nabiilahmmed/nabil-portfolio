@@ -26,7 +26,7 @@ js/lightbox.js             project photo viewer (<dialog>, arrows/keyboard, befo
 js/main.js                 entry point: render, then init icons + animations
 assets/images/nabil.jpg    Nabil's photo (800px web version; original in _source/references/nabil-original.jpg)
 assets/images/nabil-portrait.jpg  1000x1250 portrait crop for 02 About (+ .webp)
-assets/images/projects/    Nabil's own project photos: <project-id>-1.jpg / -before / -after (+ .webp), see CREDITS.md
+assets/images/projects/    Nabil's own project photos: <project-id>-1 / -before / -after, each in sizes -480 / -800 / -1200 (or crop width) as .jpg + .webp; see CREDITS.md
 assets/images/gallery/     optimized photos that match no project (not used on the site yet)
 assets/cv/                 (unused: the CV is hosted on Google Drive, see links.cv)
 _source/content/           original content text (page-1..page-9; 4 and 8 intentionally do not exist)
@@ -68,6 +68,7 @@ These are the **only** real external links. External links open in a new tab wit
 ### Project photos
 
 - `images: [{ src, width, height, type, alt, caption }]` per project in `js/data.js`; `type` is `photo`, `before` or `after`.
+- `src` points at the largest size (e.g. `…-1200.jpg`); render.js derives the -480/-800 srcset for cards. The viewer loads only the largest.
 - Card shows the `after` photo of a pair, otherwise the first; click opens the photo viewer.
 - alt/caption describe only what is visible. Blur anything private (IDs, passwords, people on CCTV, browser tabs) before publishing.
 - No photo yet: Windows & Office Licensing (waiting for a suitable photo from the owner), CCTV System Installation.

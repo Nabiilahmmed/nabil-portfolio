@@ -3,7 +3,7 @@
 All project photos are **Nabil Ahmed's own work**, taken on the job. No external credits are needed.
 
 - Originals (untouched backup): `_source/photos-original/` (1.jpeg to 22.jpeg)
-- Web versions here: max 1400px wide, JPEG quality 80 + WebP, EXIF/GPS metadata removed
+- Web versions here: three sizes per photo, `<name>-480`, `-800` and the largest (`-1200`, or the crop width when smaller: `-900` / `-906`), each JPEG quality 75 + WebP, EXIF/GPS metadata removed
 - Privacy edits on the web versions only:
   - `remote-technical-support-1`: TeamViewer ID, password and partner ID blurred
   - `cctv-system-troubleshooting-1`: camera feeds blurred (people visible)

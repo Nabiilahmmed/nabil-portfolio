@@ -8,7 +8,7 @@ const Lightbox = (() => {
   const dialog = document.querySelector("[data-lightbox]");
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const L = SITE.work.gallery;
-  const { picture, hasPair } = Render.photos;
+  const { picture, settleImages } = Render.photos;
   const esc = Render.esc;
 
   let project = null;
@@ -55,13 +55,13 @@ const Lightbox = (() => {
   function slideHTML(s) {
     if (s.kind === "photo") {
       return `<figure class="lb-figure">
-          <div class="lb-media">${picture(s.img)}</div>
+          <div class="lb-media img-skel">${picture(s.img)}</div>
           <figcaption class="lb-caption">${esc(s.img.caption)}</figcaption>
         </figure>`;
     }
     const { before, after } = s;
     return `<figure class="lb-figure">
-        <div class="lb-compare" style="--pos: 50%; --ratio: ${after.width} / ${after.height}; --w: ${after.width}; --h: ${after.height}" data-compare>
+        <div class="lb-compare img-skel" style="--pos: 50%; --ratio: ${after.width} / ${after.height}; --w: ${after.width}; --h: ${after.height}" data-compare>
           ${picture(after, { cls: "lb-compare__img lb-compare__img--after" })}
           ${picture(before, { cls: "lb-compare__img lb-compare__img--before" })}
           <span class="lb-compare__label lb-compare__label--before mono" aria-hidden="true">${esc(L.before)}</span>
@@ -84,9 +84,28 @@ const Lightbox = (() => {
     createIcons(host);
     const count = dialog.querySelector("[data-lb-count]");
     if (count) count.textContent = `${index + 1} / ${slides.length}`;
+    settleImages(host);
+    preloadAround(index);
     const compare = host.querySelector("[data-compare]");
     if (compare) initCompare(compare);
     if (window.gsap && !reduce.matches) gsap.fromTo(host.firstElementChild, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power2.out" });
+  }
+
+  /* Warm the cache for the previous and next slides (same file the slide will request: largest webp) */
+  const warmed = new Set();
+  function preloadAround(i) {
+    if (slides.length < 2) return;
+    [i - 1, i + 1].forEach((n) => {
+      const s = slides[(n + slides.length) % slides.length];
+      (s.kind === "compare" ? [s.before, s.after] : [s.img]).forEach((img) => {
+        const url = img.src.replace(/\.jpe?g$/i, ".webp");
+        if (warmed.has(url)) return;
+        warmed.add(url);
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = url;
+      });
+    });
   }
 
   /* ---------- Before / after slider: pointer drag on the image, keyboard via the range ---------- */

@@ -13,7 +13,14 @@
   Render.contact(SITE.contact);
   Render.footer(SITE.footer);
   document.documentElement.classList.remove("is-rendering");
+  Render.photos.settleImages(); // cached images that loaded before the fade listener saw them
   if (typeof Lightbox !== "undefined") Lightbox.init();
+
+  // Any open <dialog> sits in the browser top layer, above the custom cursor:
+  // flag it on <html> so CSS hides the custom cursor and brings the native one back.
+  const syncDialogs = () =>
+    document.documentElement.classList.toggle("dialog-open", Boolean(document.querySelector("dialog[open]")));
+  new MutationObserver(syncDialogs).observe(document.body, { subtree: true, attributes: true, attributeFilter: ["open"] });
 
 
   /* Placeholder links (data-todo) must not jump to the top of the page */
@@ -90,7 +97,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     if (window.lucide) createIcons();
     else document.querySelector("script[data-lucide-lib]")?.addEventListener("load", createIcons, { once: true });
-    if (window.gsap && window.ScrollTrigger && window.SplitText && window.Flip) {
+    if (window.gsap && window.ScrollTrigger && window.SplitText) {
       Animations.init();
     } else {
       // CDN failed: show everything static rather than leaving it hidden
