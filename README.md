@@ -2,7 +2,8 @@
 
 One-page portfolio for **Nabil Ahmed**, IT & Network Support Specialist.
 
-**Live site:** _coming soon_
+**Live site:** https://mohisham200.github.io/nabil-portfolio/  
+**Repository:** https://github.com/MoHisham200/nabil-portfolio
 
 ## Stack
 
