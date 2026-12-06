@@ -251,7 +251,7 @@ const SITE = {
     tel: "tel:+201015657521",
     email: "nabilahmedahmedali@gmail.com",
     tryhackme: "https://tryhackme.com/p/nabilahmedahmedali",
-    linkedin: null, // TODO: LinkedIn URL pending from owner. While empty, the LinkedIn button, contact card and footer icon are not shown; set the URL here and they appear automatically.
+    linkedin: "https://www.linkedin.com/in/nabil-ahmed-55b416234/" ,// TODO: LinkedIn URL pending from owner. While empty, the LinkedIn button, contact card and footer icon are not shown; set the URL here and they appear automatically.
     facebook: "https://www.facebook.com/share/1TpifK7XZJ/",
     instagram: "https://www.instagram.com/nabiiil.ahmed/",
     cv: "https://drive.google.com/file/d/1zCR68T8DGh7bMXKaINAhwv6HsQgKFnvi/view", // CV PDF on Google Drive
