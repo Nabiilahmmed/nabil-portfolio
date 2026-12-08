@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nabil Ahmed — Links</title>
+  <meta name="description" content="Every link for Nabil Ahmed, IT &amp; Network Support Specialist in Dubai: WhatsApp, CV, portfolio, LinkedIn, TryHackMe, email, Instagram and Facebook.">
+  <meta name="theme-color" content="#05070D">
+  <meta name="author" content="Nabil Ahmed">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nabil Ahmed — Links">
+  <meta property="og:description" content="IT &amp; Network Support Specialist, Dubai. All my links in one place.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #05070D;
+      --surface: #0B1220;
+      --surface-2: #0F1A2E;
+      --blue: #1E6BFF;
+      --cyan: #38BDF8;
+      --text: #E6EDF7;
+      --muted: #8B98AD;
+      --border-strong: rgba(56, 189, 248, 0.24);
+      --glass: rgba(11, 18, 32, 0.62);
+      --glow-blue: rgba(30, 107, 255, 0.35);
+      --font-sans: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    * { margin: 0; }
+
+    html {
+      color-scheme: dark;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: clamp(24px, 7vw, 48px) clamp(18px, 5vw, 32px) clamp(28px, 6vw, 44px);
+    }
+
+    /* Same subtle grid + glow as the portfolio */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.045) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.045) 1px, transparent 1px);
+      background-size: 64px 64px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 25%, #000 30%, transparent 100%);
+    }
+    body::after {
+      content: "";
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      width: min(760px, 130vw);
+      aspect-ratio: 1;
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(30, 107, 255, 0.20) 0%, rgba(30, 107, 255, 0.06) 42%, transparent 68%);
+      filter: blur(8px);
+    }
+
+    .page {
+      width: 100%;
+      max-width: 460px;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      margin: auto;
+    }
+
+    /* ---------- Profile ---------- */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: clamp(22px, 5vw, 30px);
+    }
+
+    .avatar {
+      position: relative;
+      width: clamp(88px, 24vw, 104px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(160deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 0 0 5px rgba(30, 107, 255, 0.10), 0 18px 40px -18px var(--glow-blue);
+      margin-bottom: 18px;
+    }
+    /* Head-and-shoulders crop of the portrait, centred on the face */
+    .avatar img {
+      position: absolute;
+      width: 185%;
+      height: auto;
+      left: -42.5%;
+      top: -27.5%;
+    }
+    .avatar__initials {
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      color: var(--cyan);
+    }
+
+    .rule {
+      width: 38px;
+      height: 2px;
+      border-radius: 2px;
+      background: var(--blue);
+      margin-bottom: 14px;
+    }
+
+    .name {
+      font-size: clamp(27px, 7.4vw, 32px);
+      font-weight: 600;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .role {
+      margin-top: 8px;
+      font-family: var(--font-mono);
+      font-size: clamp(11px, 3vw, 12px);
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+
+    .place {
+      margin-top: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .place svg { width: 14px; height: 14px; flex: 0 0 auto; }
+
+    /* ---------- Links ---------- */
+    .links {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 60px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--glass);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      text-decoration: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.35s var(--ease-out), background-color 0.3s, border-color 0.3s, box-shadow 0.35s var(--ease-out);
+    }
+
+    .link__icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.14);
+      color: var(--cyan);
+    }
+    .link__icon svg { width: 18px; height: 18px; display: block; }
+
+    .link__label {
+      flex: 1;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Keeps the label optically centred against the icon */
+    .link__spacer { width: 34px; flex: 0 0 auto; }
+
+    .link--primary {
+      background: var(--blue);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08) inset, 0 10px 30px -10px var(--glow-blue);
+    }
+    .link--primary .link__icon {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    @media (hover: hover) {
+      .link:hover {
+        border-color: rgba(56, 189, 248, 0.5);
+        background: rgba(56, 189, 248, 0.07);
+        transform: translateY(-1px);
+      }
+      .link--primary:hover {
+        background: #2f78ff;
+        border-color: transparent;
+        box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 14px 40px -10px rgba(30, 107, 255, 0.6);
+      }
+    }
+
+    .link:active { transform: scale(0.985); }
+
+    .link:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 3px;
+    }
+
+    /* ---------- Footer ---------- */
+    .foot {
+      margin-top: clamp(26px, 6vw, 36px);
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(139, 152, 173, 0.75);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .link { transition: none; }
+      .link:hover, .link:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+
+    <header class="profile">
+      <div class="avatar">
+        <span class="avatar__initials" aria-hidden="true">NA</span>
+        <img src="assets/images/nabil.jpg" alt="Nabil Ahmed" width="800" height="1067" decoding="async">
+      </div>
+      <span class="rule" aria-hidden="true"></span>
+      <h1 class="name">Nabil Ahmed</h1>
+      <p class="role">IT &amp; Network Support Specialist</p>
+      <p class="place">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        Dubai, United Arab Emirates
+      </p>
+    </header>
+
+    <nav class="links" aria-label="My links">
+
+      <a class="link link--primary" href="https://nabiilahmmed.github.io/nabil-portfolio/go.html">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.9-4.44 9.9-9.9 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.19 8.19 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.79.97-.14.16-.29.18-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.12-.14.16-.25.25-.41.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.42h-.48c-.16 0-.43.06-.65.31-.23.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        </span>
+        <span class="link__label">WhatsApp</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="https://drive.google.com/file/d/1zCR68T8DGh7bMXKaINAhwv6HsQgKFnvi/view" target="_blank" rel="noopener">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 13h6M9 17h6"/></svg>
+        </span>
+        <span class="link__label">View My CV</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="https://nabiilahmmed.github.io/nabil-portfolio/" target="_blank" rel="noopener">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h4M7 16.5h7"/></svg>
+        </span>
+        <span class="link__label">Portfolio</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="https://www.linkedin.com/in/nabil-ahmed-55b416234/" target="_blank" rel="noopener">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 5a1.94 1.94 0 1 1-3.88 0 1.94 1.94 0 0 1 3.88 0ZM3.5 8.4h3.4V21H3.5V8.4Zm5.6 0h3.26v1.72h.05c.45-.86 1.56-1.77 3.21-1.77 3.44 0 4.08 2.26 4.08 5.2V21h-3.4v-6.24c0-1.49-.03-3.4-2.07-3.4-2.08 0-2.4 1.62-2.4 3.3V21H9.1V8.4Z"/></svg>
+        </span>
+        <span class="link__label">LinkedIn</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="https://tryhackme.com/p/nabilahmedahmedali" target="_blank" rel="noopener">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 20 6v6c0 5-3.4 8.3-8 9.5-4.6-1.2-8-4.5-8-9.5V6l8-3.5Z"/><path d="m8.6 12 2.4 2.4 4.4-4.6"/></svg>
+        </span>
+        <span class="link__label">TryHackMe</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="mailto:nabilahmedahmedali@gmail.com">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        </span>
+        <span class="link__label">Email</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="https://www.instagram.com/nabiiil.ahmed/" target="_blank" rel="noopener">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="link__label">Instagram</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+      <a class="link" href="https://www.facebook.com/share/1TpifK7XZJ/" target="_blank" rel="noopener">
+        <span class="link__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 21v-7.5h2.6l.4-3H14V8.6c0-.87.24-1.46 1.49-1.46H17V4.44A19.9 19.9 0 0 0 14.7 4.3c-2.29 0-3.86 1.4-3.86 3.97V10.5H8.3v3h2.54V21H14Z"/></svg>
+        </span>
+        <span class="link__label">Facebook</span>
+        <span class="link__spacer" aria-hidden="true"></span>
+      </a>
+
+    </nav>
+
+    <footer class="foot">Connect. Secure. Support.</footer>
+  </main>
+</body>
+</html>
