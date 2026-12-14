@@ -268,7 +268,7 @@ const SITE = {
       { label: "View My LinkedIn", link: "linkedin", variant: "outline", icon: "linkedin" },
     ],
     cards: [
-      { label: "DIRECT CONTACT", value: "+20 101 565 7521", link: "tel", icon: "phone" },
+      { label: "DIRECT CONTACT", value: "+971 56 811 2355", link: "tel", icon: "phone" },
       { label: "EMAIL", value: "nabilahmedahmedali@gmail.com", link: "email", icon: "mail", copy: true },
       { label: "LINKEDIN", value: "Nabil Ahmed", link: "linkedin", icon: "linkedin" },
       { label: "LOCATION", value: "Dubai, United Arab Emirates", icon: "map-pin" },
