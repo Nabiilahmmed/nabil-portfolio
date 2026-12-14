@@ -247,8 +247,8 @@ const SITE = {
   /* All outbound links in one place (page-9 + CLAUDE.md).
      A value of null renders as a placeholder: href="#" + data-todo + an HTML <!-- TODO --> comment. */
   links: {
-    whatsapp: "https://wa.me/201015657521",
-    tel: "tel:+201015657521",
+    whatsapp: "https://wa.me/971568112355",
+    tel: "tel:+971568112355",
     email: "nabilahmedahmedali@gmail.com",
     tryhackme: "https://tryhackme.com/p/nabilahmedahmedali",
     linkedin: "https://www.linkedin.com/in/nabil-ahmed-55b416234/" ,// TODO: LinkedIn URL pending from owner. While empty, the LinkedIn button, contact card and footer icon are not shown; set the URL here and they appear automatically.
